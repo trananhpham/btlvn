@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – The Brew House</title>
+  <meta name="description" content="Trang quản trị hệ thống sản phẩm cà phê The Brew House"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/admin.css"/>
+</head>
+<body>
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__header">
+      <span class="sidebar__logo">☕</span>
+      <div>
+        <p class="sidebar__brand">The Brew House</p>
+        <p class="sidebar__role">Admin Panel</p>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__link sidebar__link--active" data-section="dashboard" id="link-dashboard">
+        <span class="sidebar__icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="sidebar__link" data-section="products" id="link-products">
+        <span class="sidebar__icon">☕</span> Sản phẩm
+      </a>
+      <a href="#" class="sidebar__link" data-section="categories" id="link-categories">
+        <span class="sidebar__icon">📂</span> Danh mục
+      </a>
+      <a href="/" class="sidebar__link sidebar__link--external" style="margin-top:auto">
+        <span class="sidebar__icon">🌐</span> Xem trang chủ
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <p>Phạm Vũ Trần Anh</p>
+      <p class="muted">MSSV: 1871040001</p>
+    </div>
+  </aside>
+
+  <!-- Overlay cho mobile sidebar -->
+  <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <div class="main-wrapper">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="topbar__toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      <div class="topbar__title" id="pageTitle">Dashboard</div>
+      <div class="topbar__actions">
+        <button class="btn btn--primary btn--sm hidden" id="btnAddProductTop"
+                onclick="openProductModal()">+ Thêm sản phẩm</button>
+      </div>
+    </header>
+
+    <!-- ========== DASHBOARD ========== -->
+    <section class="content-section active" id="section-dashboard">
+      <div class="page-header">
+        <div>
+          <h1>Tổng quan hệ thống</h1>
+          <p class="muted">Thống kê nhanh về cửa hàng của bạn</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__icon">📦</div>
+          <div class="stat-card__info">
+            <p class="stat-card__label">Tổng sản phẩm</p>
+            <p class="stat-card__value" id="statTotal">–</p>
+          </div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-card__icon">✅</div>
+          <div class="stat-card__info">
+            <p class="stat-card__label">Còn hàng</p>
+            <p class="stat-card__value" id="statAvailable">–</p>
+          </div>
+        </div>
+        <div class="stat-card stat-card--red">
+          <div class="stat-card__icon">❌</div>
+          <div class="stat-card__info">
+            <p class="stat-card__label">Hết hàng</p>
+            <p class="stat-card__value" id="statUnavailable">–</p>
+          </div>
+        </div>
+        <div class="stat-card stat-card--purple">
+          <div class="stat-card__icon">📂</div>
+          <div class="stat-card__info">
+            <p class="stat-card__label">Danh mục</p>
+            <p class="stat-card__value" id="statCategories">–</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h3>Sản phẩm mới nhất</h3>
+          <button class="btn btn--outline btn--sm" onclick="switchSection('products')">Xem tất cả →</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Sản phẩm</th><th>Danh mục</th>
+                <th>Giá</th><th>Trạng thái</th><th>Ngày tạo</th>
+              </tr>
+            </thead>
+            <tbody id="recentTableBody">
+              <tr><td colspan="6" class="text-center muted">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SẢN PHẨM ========== -->
+    <section class="content-section" id="section-products">
+      <div class="page-header">
+        <div>
+          <h1>Quản lý Sản phẩm</h1>
+          <p class="muted">Thêm / Sửa / Xóa / Đổi trạng thái sản phẩm</p>
+        </div>
+        <button class="btn btn--primary" onclick="openProductModal()">+ Thêm sản phẩm</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" class="form-control" id="adminSearch" placeholder="🔍 Tìm tên sản phẩm..."/>
+        <select class="form-control" id="adminCatFilter">
+          <option value="">Tất cả danh mục</option>
+        </select>
+        <select class="form-control" id="adminStatusFilter">
+          <option value="">Tất cả trạng thái</option>
+          <option value="available">✅ Còn hàng</option>
+          <option value="unavailable">❌ Hết hàng</option>
+        </select>
+        <button class="btn btn--primary btn--sm" id="adminFilterBtn">Lọc</button>
+        <button class="btn btn--ghost btn--sm" id="adminResetBtn">Đặt lại</button>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h3>Danh sách sản phẩm</h3>
+          <span class="badge" id="productCount">–</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Trạng thái</th>
+                <th>Ngày tạo</th>
+                <th class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <tr><td colspan="8" class="text-center muted">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DANH MỤC ========== -->
+    <section class="content-section" id="section-categories">
+      <div class="page-header">
+        <div>
+          <h1>Quản lý Danh mục</h1>
+          <p class="muted">Tổ chức sản phẩm theo nhóm</p>
+        </div>
+        <button class="btn btn--primary" onclick="openCategoryModal()">+ Thêm danh mục</button>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <h3>Danh sách danh mục</h3>
+          <span class="badge" id="categoryCount">–</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Tên danh mục</th><th>Mô tả</th>
+                <th class="text-center">Số SP</th><th>Ngày tạo</th>
+                <th class="text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="categoryTableBody">
+              <tr><td colspan="6" class="text-center muted">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end .main-wrapper -->
+
+  <!-- ====== MODAL: SẢN PHẨM ====== -->
+  <div class="modal-overlay hidden" id="productModal">
+    <div class="modal modal--lg" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <h3 id="productModalTitle">Thêm sản phẩm mới</h3>
+        <button class="modal__close" id="closeProductModal">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="productForm" novalidate>
+          <input type="hidden" id="productId"/>
+          <div class="form-grid">
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="pName">Tên sản phẩm <span class="required">*</span></label>
+              <input type="text" class="form-control" id="pName" placeholder="VD: Cappuccino" maxlength="120"/>
+              <p class="form-error hidden" id="errName">⚠ Tên sản phẩm không được để trống</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pPrice">Giá bán (VNĐ) <span class="required">*</span></label>
+              <input type="number" class="form-control" id="pPrice" placeholder="VD: 55000" min="1"/>
+              <p class="form-error hidden" id="errPrice">⚠ Giá phải là số lớn hơn 0</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pCategory">Danh mục</label>
+              <select class="form-control" id="pCategory">
+                <option value="">-- Chọn danh mục --</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="pStatus">Trạng thái</label>
+              <select class="form-control" id="pStatus">
+                <option value="available">✅ Còn hàng</option>
+                <option value="unavailable">❌ Hết hàng</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="pDesc">Mô tả ngắn</label>
+              <textarea class="form-control" id="pDesc" rows="3"
+                        placeholder="Mô tả hương vị, thành phần..."></textarea>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="pImageUrl">URL Hình ảnh</label>
+              <input type="text" class="form-control" id="pImageUrl"
+                     placeholder="https://example.com/image.jpg hoặc /uploads/..."/>
+              <p class="form-hint">Nhập URL ảnh có sẵn hoặc upload ảnh mới bên dưới</p>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="pImage">Upload ảnh mới (tùy chọn)</label>
+              <div class="upload-area" id="uploadArea">
+                <input type="file" class="upload-input" id="pImage" accept="image/*"/>
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                  <span>📁</span>
+                  <p>Kéo thả hoặc <strong>click để chọn ảnh</strong></p>
+                  <small>JPG, PNG, GIF, WEBP – tối đa 5MB</small>
+                </div>
+                <img class="upload-preview hidden" id="uploadPreview" alt="Preview ảnh"/>
+              </div>
+            </div>
+
+          </div>
+          <div class="alert alert--error hidden" id="formError"></div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="cancelProductModal">Hủy</button>
+        <button class="btn btn--primary" id="saveProductBtn">
+          <span id="saveBtnText">💾 Lưu sản phẩm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MODAL: DANH MỤC ====== -->
+  <div class="modal-overlay hidden" id="categoryModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <h3 id="categoryModalTitle">Thêm danh mục mới</h3>
+        <button class="modal__close" id="closeCategoryModal">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="categoryForm" novalidate>
+          <input type="hidden" id="categoryId"/>
+          <div class="form-group">
+            <label class="form-label" for="cName">Tên danh mục <span class="required">*</span></label>
+            <input type="text" class="form-control" id="cName"
+                   placeholder="VD: Cà phê pha máy" maxlength="80"/>
+            <p class="form-error hidden" id="errCatName">⚠ Tên danh mục không được để trống</p>
+          </div>
+          <div class="form-group" style="margin-top:16px">
+            <label class="form-label" for="cDesc">Mô tả</label>
+            <textarea class="form-control" id="cDesc" rows="3"
+                      placeholder="Mô tả ngắn về danh mục này..."></textarea>
+          </div>
+          <div class="alert alert--error hidden" id="catFormError"></div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="cancelCategoryModal">Hủy</button>
+        <button class="btn btn--primary" id="saveCategoryBtn">💾 Lưu danh mục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MODAL: XÁC NHẬN XÓA ====== -->
+  <div class="modal-overlay hidden" id="confirmModal">
+    <div class="modal modal--sm" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <h3>⚠️ Xác nhận xóa</h3>
+        <button class="modal__close" id="closeConfirmModal">✕</button>
+      </div>
+      <div class="modal__body">
+        <p id="confirmMessage" style="font-size:.95rem;line-height:1.6"></p>
+        <p class="muted" style="margin-top:10px;font-size:.82rem">
+          ⚠ Thao tác này không thể hoàn tác.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="cancelConfirm">Hủy</button>
+        <button class="btn btn--danger" id="confirmDeleteBtn">🗑 Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

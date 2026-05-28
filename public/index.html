@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Brew House – Cà phê & Thức uống thủ công</title>
+  <meta name="description" content="Khám phá menu cà phê thủ công đặc sắc tại The Brew House – từ espresso đậm đà đến trà trái cây tươi mát."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header class="header" id="top">
+    <nav class="nav container">
+      <div class="nav__brand">
+        <span class="nav__logo">☕</span>
+        <span class="nav__name">The Brew House</span>
+      </div>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Về chúng tôi</a></li>
+        <li><a href="/admin" class="nav__admin">⚙ Admin</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Chào mừng đến với</p>
+      <h1 class="hero__title">The Brew House</h1>
+      <p class="hero__subtitle">Mỗi tách cà phê là một câu chuyện – được pha chế tỉ mỉ từ những hạt cà phê thượng hạng, dành riêng cho bạn.</p>
+      <div class="hero__cta">
+        <a href="#menu" class="btn btn--primary">☕ Xem Menu</a>
+        <a href="#about" class="btn btn--outline">Về chúng tôi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STATS STRIP ====== -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number" id="statTotal">0</span>
+        <span class="stats-strip__label">Thức uống</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number" id="statCategories">0</span>
+        <span class="stats-strip__label">Danh mục</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">10+</span>
+        <span class="stats-strip__label">Năm kinh nghiệm</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">4.9★</span>
+        <span class="stats-strip__label">Đánh giá</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MENU SECTION ====== -->
+  <main id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Thực đơn của chúng tôi</p>
+        <h2 class="section-title">Khám Phá Menu</h2>
+        <p class="section-desc">Từ espresso đậm đà đến trà trái cây tươi mát – luôn có một lựa chọn hoàn hảo cho bạn.</p>
+      </div>
+
+      <!-- Thanh tìm kiếm + bộ lọc -->
+      <div class="filter-bar" id="filterBar">
+        <div class="filter-bar__search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input"
+                 placeholder="Tìm kiếm thức uống..." autocomplete="off"/>
+        </div>
+        <div class="filter-bar__categories" id="categoryFilters">
+          <button class="filter-btn filter-btn--active" data-cat="all" id="catAll">Tất cả</button>
+        </div>
+        <div class="filter-bar__status">
+          <label class="toggle-label">
+            <input type="checkbox" id="availableOnly"/>
+            <span>Chỉ còn hàng</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Đang tải menu...</p>
+      </div>
+
+      <!-- Kết quả -->
+      <p class="result-count" id="resultCount"></p>
+
+      <!-- Grid sản phẩm -->
+      <div class="product-grid" id="productGrid"></div>
+
+      <!-- Trống -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state__icon">☕</div>
+        <h3>Không tìm thấy sản phẩm</h3>
+        <p>Hãy thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+        <button class="btn btn--brown" id="resetFilter">Xem tất cả</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== ABOUT ====== -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about__text">
+        <p class="section-eyebrow">Về chúng tôi</p>
+        <h2 class="section-title">Hơn 10 năm<br/>đam mê cà phê</h2>
+        <p>The Brew House ra đời từ tình yêu thuần túy với cà phê. Chúng tôi lựa chọn kỹ lưỡng từng hạt arabica, robusta từ các vùng đất nổi tiếng như Đà Lạt, Buôn Ma Thuột và nhập khẩu trực tiếp từ Ethiopia, Colombia.</p>
+        <p>Mỗi ly cà phê được pha bằng kỹ thuật của những barista lành nghề, cam kết mang đến trải nghiệm hương vị hoàn hảo nhất trong từng ngụm.</p>
+      </div>
+      <div class="about__stats">
+        <div class="stat-card">
+          <span class="stat-card__number">500+</span>
+          <span class="stat-card__label">Khách/ngày</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__number">15+</span>
+          <span class="stat-card__label">Thức uống</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__number">10+</span>
+          <span class="stat-card__label">Năm kinh nghiệm</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__number">4.9★</span>
+          <span class="stat-card__label">Đánh giá trung bình</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="nav__brand">
+            <span class="nav__logo">☕</span>
+            <span class="nav__name">The Brew House</span>
+          </div>
+          <p>Mỗi tách cà phê là một câu chuyện được kể bằng hương thơm, màu sắc và vị đắng ngọt riêng.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Liên kết</h4>
+          <a href="#menu">Menu</a>
+          <a href="#about">Về chúng tôi</a>
+          <a href="/admin">Trang quản trị</a>
+        </div>
+        <div class="footer__contact">
+          <h4>Liên hệ</h4>
+          <p>📍 Số 1 Phố Xốm, Phường Phú Lương, Hà Nội</p>
+          <p>📞 0965534645</p>
+          <p>✉️ hello@brewhouse.vn</p>
+          <p>⏰ 07:00 – 22:00 mỗi ngày</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2024 The Brew House &nbsp;|&nbsp; Phạm Vũ Trần Anh – MSSV: 1871040001 &nbsp;|&nbsp; Môn: Công nghệ Phần mềm</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== MODAL CHI TIẾT SẢN PHẨM ====== -->
+  <div class="modal-overlay hidden" id="productModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm">
+      <button class="modal__close" id="closeModal" aria-label="Đóng">✕</button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
